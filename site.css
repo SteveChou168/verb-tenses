@@ -62,12 +62,13 @@ h1 span { display: block; }
 .qr { display: flex; align-items: center; gap: .8rem; margin: 0; font-size: .92rem; }
 .qr img { width: 104px; border-radius: 10px; }
 .hero__say .qr figcaption { max-width: 7em; text-wrap: balance; color: #dedaf2; }
-.hero__scene { position: relative; align-self: stretch; }
-.ring { position: absolute; left: 50%; top: 1.2rem; width: 45rem; max-width: none; margin-left: -22.5rem; animation: wind 1.3s cubic-bezier(.2, .8, .2, 1); }
+/* The phone is sized and placed from the ring, so the gaps stay equal at every width. */
+.hero__scene { --r: min(45rem, 47vw); --y: max(1.2rem, 50% - var(--r) * .635); position: relative; align-self: stretch; }
+.ring { position: absolute; left: calc(50% - var(--r) / 2); top: var(--y); width: var(--r); max-width: none; animation: wind 1.3s cubic-bezier(.2, .8, .2, 1); }
 @keyframes wind { from { rotate: -150deg; } }
 .phone { padding: 9px; border-radius: 34px; background: #0f0b24; }
 .phone img { width: 100%; border-radius: 25px; }
-.hero .phone { position: absolute; left: 50%; top: 11rem; width: 19.5rem; margin-left: -9.75rem; box-shadow: 0 0 0 2px #51488a; }
+.hero .phone { position: absolute; left: calc(50% - var(--r) * .22); top: calc(var(--y) + var(--r) * .315); width: calc(var(--r) * .44); box-shadow: 0 0 0 2px #51488a; }
 
 .say { max-width: 46rem; }
 .say p { margin: .8rem 0 0; color: var(--soft); font-size: 1.1rem; }
@@ -203,8 +204,6 @@ footer small { color: #b9b3db; font-size: .88rem; }
 @media (max-width: 1160px) {
   .bar nav, .tongues { display: none; }
   .menu { display: block; }
-  .ring { width: 37rem; margin-left: -16rem; top: 2.4rem; }
-  .hero .phone { width: 16.5rem; margin-left: -5.75rem; top: 10.5rem; }
   .cols, .row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cols { display: none; }
   .row { margin-top: 2rem; }
@@ -214,8 +213,7 @@ footer small { color: #b9b3db; font-size: .88rem; }
 }
 @media (max-width: 900px) {
   .hero__say .qr { display: none; }
-  .ring { width: 33rem; margin-left: -14rem; }
-  .hero .phone { width: 15rem; margin-left: -5rem; top: 9.5rem; }
+  .hero__scene { --r: 45vw; }
   .quiz { grid-template-columns: minmax(0, 1fr); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -228,9 +226,8 @@ footer small { color: #b9b3db; font-size: .88rem; }
   html:lang(en) h1 { font-size: clamp(2.1rem, 10.2vw, 4rem); }
   .hero__get > div, .hero__get .get { width: 100%; }
   .end .qr { display: none; }
-  .hero__scene { height: 25rem; }
-  .ring { width: 26rem; margin-left: -13rem; top: 0; }
-  .hero .phone { width: 12.5rem; margin-left: -6.25rem; top: 5.8rem; padding: 7px; border-radius: 27px; }
+  .hero__scene { --r: min(28rem, 104vw); --y: 0rem; height: 25rem; }
+  .hero .phone { padding: 7px; border-radius: 27px; }
   .hero .phone img { border-radius: 20px; }
   .picks { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding: .3rem var(--pad); scrollbar-width: none; }
   .out { min-height: 14.4rem; padding-top: 1.6rem; }
