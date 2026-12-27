@@ -51,7 +51,7 @@ html:lang(en) h2 { font-size: clamp(2.05rem, 1.3rem + 2.7vw, 3.5rem); line-heigh
 .menu p { display: flex; margin: .4rem 0 0; padding-top: .4rem; border-top: 2px solid var(--line); }
 .menu [aria-current] { font-weight: 700; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 1rem 2rem; padding: 0 var(--pad); background: var(--machine); color: #fff; overflow: hidden; height: clamp(38rem, calc(100vh - 4.1rem), 47rem); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 1rem 2rem; padding: 0 var(--pad); background: var(--machine); color: #fff; overflow: hidden; --h: clamp(36rem, calc(100vh - 4.1rem), 50rem); height: var(--h); }
 .hero__say { padding: 2rem 0; }
 h1 { font-size: clamp(2.2rem, .9rem + 3.6vw, 4.1rem); line-height: 1.2; }
 html:lang(en) h1 { font-size: clamp(2.5rem, 1rem + 3.6vw, 4.6rem); line-height: 1.02; letter-spacing: -.015em; }
@@ -62,8 +62,9 @@ h1 span { display: block; }
 .qr { display: flex; align-items: center; gap: .8rem; margin: 0; font-size: .92rem; }
 .qr img { width: 104px; border-radius: 10px; }
 .hero__say .qr figcaption { max-width: 7em; text-wrap: balance; color: #dedaf2; }
-/* The phone is sized and placed from the ring, so the gaps stay equal at every width. */
-.hero__scene { --r: min(45rem, 47vw); --y: max(1.2rem, 50% - var(--r) * .635); position: relative; align-self: stretch; }
+/* The phone is sized and placed from the ring, so the gaps stay equal at every width.
+   Ring and phone together are 1.24 times --r tall and always fit: a phone cut at the edge looks as if it went on below. */
+.hero__scene { --r: min(47vw, (var(--h) - 4rem) / 1.24); --y: calc(50% - var(--r) * .635); position: relative; align-self: stretch; }
 .ring { position: absolute; left: calc(50% - var(--r) / 2); top: var(--y); width: var(--r); max-width: none; animation: wind 1.3s cubic-bezier(.2, .8, .2, 1); }
 @keyframes wind { from { rotate: -150deg; } }
 .phone { padding: 9px; border-radius: 34px; background: #0f0b24; }
@@ -213,7 +214,7 @@ footer small { color: #b9b3db; font-size: .88rem; }
 }
 @media (max-width: 900px) {
   .hero__say .qr { display: none; }
-  .hero__scene { --r: 45vw; }
+  .hero__scene { --r: min(45vw, (var(--h) - 4rem) / 1.24); }
   .quiz { grid-template-columns: minmax(0, 1fr); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -226,7 +227,7 @@ footer small { color: #b9b3db; font-size: .88rem; }
   html:lang(en) h1 { font-size: clamp(2.1rem, 10.2vw, 4rem); }
   .hero__get > div, .hero__get .get { width: 100%; }
   .end .qr { display: none; }
-  .hero__scene { --r: min(28rem, 104vw); --y: 0rem; height: 25rem; }
+  .hero__scene { --r: min(28rem, 104vw); --y: 0rem; height: calc(var(--r) * 1.24 + 2.4rem); }
   .hero .phone { padding: 7px; border-radius: 27px; }
   .hero .phone img { border-radius: 20px; }
   .picks { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding: .3rem var(--pad); scrollbar-width: none; }
